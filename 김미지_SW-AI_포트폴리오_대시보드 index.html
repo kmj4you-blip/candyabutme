@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김미지 | SW·AI 전문 강사 포트폴리오 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{color-scheme:light;--bg:#f4f5fa;--card:#fff;--line:#e4e6f0;--ink:#1b1f3b;--ink2:#4b5072;--muted:#6b7090;--brand:#2E3A93;--accent:#D9500F;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--grid:#eceef5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;line-height:1.55}
+  .app{display:flex;min-height:100vh}
+
+  /* 사이드바 */
+  aside{width:260px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:28px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .me{display:flex;gap:12px;align-items:center;padding:0 8px 22px}
+  .avatar{width:52px;height:52px;border-radius:14px;background:var(--brand);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+  .me b{display:block;font-size:19px}.me span{font-size:13px;color:var(--muted)}
+  nav ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+  nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-size:15.5px;color:var(--ink2);text-decoration:none;min-height:46px}
+  nav a:hover{background:var(--bg);color:var(--ink)}
+  nav a[aria-current="page"]{background:#eef0fc;color:var(--brand);font-weight:800}
+  nav .ic{width:22px;text-align:center}
+  .side-contact{margin-top:24px;padding:14px;border-radius:12px;background:var(--bg);font-size:12.5px;color:var(--ink2);line-height:1.8}
+
+  main{flex:1;min-width:0;padding:32px 36px 48px;max-width:1180px}
+  section{display:none;animation:fade .2s ease}
+  section.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  .sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+  .sec-h h2{font-size:28px;font-weight:900;letter-spacing:-.02em}
+  .sec-h span{font-size:14px;color:var(--muted)}
+
+  /* 히어로 */
+  .hero{background:var(--brand);color:#fff;border-radius:22px;padding:34px 38px}
+  .hero .box{display:inline-block;background:rgba(255,255,255,.13);border-left:4px solid #F7A64B;border-radius:10px;padding:12px 18px}
+  .hero .box b{font-size:18px}.hero .box div{font-size:13.5px;color:#dfe3ff}
+  .hero h1{font-size:40px;font-weight:900;letter-spacing:-.02em;margin:18px 0 6px;line-height:1.2}
+  .hero .sub{font-size:16px;font-weight:700}
+  .hero .quote{font-size:15.5px;margin-top:14px;color:#eef0ff}
+  .hero .info{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;font-size:14.5px}
+  .hero .info a{color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chip{background:#fff;color:var(--accent);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .card h3{font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+  .card h3 span{font-size:12.5px;font-weight:500;color:var(--muted)}
+  .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+  .kpi{cursor:pointer;text-align:left;font-family:inherit;color:inherit}
+  .kpi:hover{border-color:var(--brand)}
+  .kpi .label{font-size:13.5px;color:var(--ink2);font-weight:600}
+  .kpi .val{font-size:40px;font-weight:900;color:var(--brand);line-height:1.15;margin-top:4px}
+  .kpi .val small{font-size:18px;font-weight:700;margin-left:2px}
+  .kpi .note{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .kpi .go{font-size:12px;color:var(--brand);font-weight:700;margin-top:8px}
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+  .filters .ttl{font-size:13px;font-weight:700;color:var(--ink2);margin-right:4px}
+  .fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer;font-family:inherit;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+  .fbtn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+  svg text{font-family:inherit}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink2);margin-bottom:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .tip{position:fixed;pointer-events:none;background:#1b1f3b;color:#fff;font-size:12.5px;padding:8px 10px;border-radius:8px;line-height:1.45;opacity:0;transition:opacity .1s;z-index:20;max-width:280px}
+  .hbar{display:grid;grid-template-columns:90px 1fr 36px;gap:10px;align-items:center;font-size:13.5px;margin:10px 0}
+  .hbar .track{height:14px;background:var(--grid);border-radius:4px;overflow:hidden}
+  .hbar .fill{height:100%;background:var(--brand);border-radius:0 4px 4px 0}
+  .hbar b{text-align:right}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:9px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+  #orgBody td:first-child,td .tag,td.date{white-space:nowrap}
+  td.date{color:var(--ink2);font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:1px 7px;background:#eef0fc;color:var(--brand)}
+  .tag.new{background:var(--accent);color:#fff;margin-right:4px}
+  .scroll{overflow-x:auto}
+
+  .prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .p{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .p .org{font-size:12px;font-weight:700;color:var(--ink2)}
+  .p h4{font-size:16px;margin:3px 0 5px}
+  .p p{font-size:13.5px;color:var(--ink2)}
+  .tools{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .tools span{font-size:11.5px;background:var(--bg);border-radius:5px;padding:1px 7px;color:var(--ink2)}
+
+  .cards5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .ex{border-radius:16px;padding:22px 16px;text-align:center}
+  .ex .e{font-size:30px}.ex b{display:block;font-size:17px;margin-top:6px}.ex span{font-size:13px;color:var(--ink2)}
+  .ex ul{list-style:none;font-size:12.5px;color:var(--ink2);margin-top:10px;text-align:left}
+  .ex li::before{content:"· "}
+
+  .phil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .phil div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .phil i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:900;margin-bottom:8px}
+  .phil b{display:block;font-size:16px}.phil span{font-size:13.5px;color:var(--ink2)}
+
+  .about p{font-size:15px;color:var(--ink2);margin-bottom:10px}
+  .about blockquote{font-size:19px;font-weight:700;border-left:4px solid var(--brand);padding-left:16px;margin-bottom:16px}
+  .ach{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .ach li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
+  .ach li b{flex-shrink:0;min-width:74px;text-align:center;color:var(--brand);font-size:13px;background:#eef0fc;border-radius:6px;padding:2px 8px;margin-top:1px}
+
+  .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .svc div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .svc b{display:block;font-size:16px;margin-bottom:4px}.svc span{font-size:13.5px;color:var(--ink2)}
+  .cta{margin-top:18px;background:var(--accent);color:#fff;border-radius:18px;padding:26px 30px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  .cta b{font-size:22px}.cta a{background:#fff;color:#C2410C;border-radius:12px;padding:12px 20px;font-weight:900;text-decoration:none;font-size:17px}
+
+  .pager{display:flex;justify-content:space-between;margin-top:28px;gap:10px}
+  .pager a{flex:1;max-width:48%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);font-size:14px}
+  .pager a small{display:block;color:var(--muted);font-size:12px}
+  .pager a.next{text-align:right;margin-left:auto}
+
+  @media (max-width:1000px){
+    .app{flex-direction:column}
+    aside{width:auto;height:auto;position:sticky;top:0;z-index:10;padding:10px 10px 8px;border-right:0;border-bottom:1px solid var(--line)}
+    .me,.side-contact{display:none}
+    nav ul{flex-direction:row;overflow-x:auto;gap:4px}
+    nav a{white-space:nowrap;padding:8px 12px;min-height:40px;font-size:14px}
+    main{padding:20px 16px 40px}
+    .c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}
+    .prog,.phil,.svc{grid-template-columns:1fr 1fr}.cards5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:600px){.c3{grid-column:span 12}.prog,.phil,.svc,.cards5{grid-template-columns:1fr}.hero h1{font-size:30px}}
+  @media print{aside,.pager,.filters{display:none}section{display:block!important;break-before:page}main{padding:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="me"><div class="avatar">김</div><div><b>김미지</b><span>SW·AI 전문 강사</span></div></div>
+  <nav aria-label="포트폴리오 메뉴"><ul id="menu"></ul></nav>
+  <div class="side-contact">✉ kmj4you@naver.com<br>📞 010-5641-1000<br>📍 창원 · 경남·울산권 출강</div>
+</aside>
+<main id="main">
+
+<section id="dashboard" data-title="대시보드" data-ic="🏠">
+  <div class="hero">
+    <div class="box"><b>체험으로 배우고, 스스로 해결하며 성장하는 SW·AI 교육</b><div>Coding · Robotics · Generative AI · Digital Tutoring · Career Education</div></div>
+    <h1>김미지 | SW·AI 전문 강사 포트폴리오</h1>
+    <div class="sub">디지털튜터 · 자유학기제 코딩 강사 | 초·중·고 SW·AI 교육 6년 차</div>
+    <div class="quote">"체험 중심 코딩부터 생성형 AI 실습까지, 배움의 즐거움을 전하는 SW·AI 전문 강사 김미지입니다."</div>
+    <div class="chips"><span class="chip">생성형 AI</span><span class="chip">엔트리 블록코딩</span><span class="chip">AI 로봇</span><span class="chip">아두이노</span><span class="chip">자율주행</span><span class="chip">디지털튜터</span><span class="chip">문제해결 교수법</span></div>
+    <div class="info"><span>📍 경상남도 창원시 마산합포구 (경남·울산권 출강)</span><a href="mailto:kmj4you@naver.com">✉ kmj4you@naver.com</a><a href="tel:01056411000">📞 010-5641-1000</a></div>
+  </div>
+  <div class="grid">
+    <button class="card kpi c3" data-go="career"><div class="label">SW·AI 교육 경력</div><div class="val">6<small>년+</small></div><div class="note">2020.07 새미래교육부터</div><div class="go">경력 타임라인 보기 →</div></button>
+    <button class="card kpi c3" data-go="orgs"><div class="label">출강 학교·기관</div><div class="val" id="kOrgs">13<small>곳</small></div><div class="note">학교 7 · 기관 6</div><div class="go">교육·협업 기관 보기 →</div></button>
+    <button class="card kpi c3" data-go="certs"><div class="label">자격·전문 교육</div><div class="val" id="kCerts">11<small>건</small></div><div class="note">2026년에만 4건 취득·이수</div><div class="go">자격·학력 보기 →</div></button>
+    <button class="card kpi c3" data-go="career"><div class="label">현재 진행 중인 강의</div><div class="val" id="kNow">4<small>곳</small></div><div class="note">초·중·고 전 학교급 수업</div><div class="go">진행 중 강의 보기 →</div></button>
+    <div class="card c7"><h3>연도별 자격·전문 교육 <span>막대에 마우스를 올려 보세요</span></h3><svg id="yearBar" role="img" aria-label="연도별 자격·전문 교육 취득 건수" width="100%"></svg></div>
+    <div class="card c5"><h3>분야별 자격 구성 <span>총 11건</span></h3><div id="fieldBars"></div>
+      <h3 style="margin-top:18px">지금 진행 중인 강의</h3><div id="nowList" style="font-size:13.5px;display:flex;flex-direction:column;gap:6px"></div></div>
+  </div>
+</section>
+
+<section id="about" data-title="About Me" data-ic="👋">
+  <div class="sec-h"><h2>About Me</h2><span>소개와 주요 성과</span></div>
+  <div class="grid">
+    <div class="card c7 about">
+      <blockquote>배운 것을 바로 만들어 보는 수업,<br>스스로 문제를 해결하며 성장하는 수업</blockquote>
+      <p>2020년부터 초·중·고 학교와 교육기관에서 코딩, 로봇, 아두이노, 자율주행, 생성형 AI 수업을 해 왔습니다.</p>
+      <p>현재 거류초등학교 디지털튜터로 활동하며, 경남대학교 산학협력단·고성청소년아카데미 등과 함께 학생 수준에 맞춘 AI·SW 교육을 운영하고 있습니다.</p>
+      <p>심리학과 청소년학을 공부한 경험을 바탕으로 학습자의 흥미와 수준을 살피고, 수업 자료와 게임·앱을 직접 만들어 활용합니다.</p>
+    </div>
+    <div class="card c5"><h3>주요 성과</h3>
+      <ul class="ach">
+        <li><b>2026.12</b><span>디지털튜터 성과공유회 강사 대표 소감 발표</span></li>
+        <li><b>2026.11</b><span>2026 디지털튜터 양성과정(현직 경상권 II) 이수 — 한국과학창의재단</span></li>
+        <li><b>2026.11</b><span>AI 시대 문제해결능력 키우는 대표 교수법(SW·AI 교육강사) 이수 — (주)안랩</span></li>
+        <li><b>2026</b><span>청소년학 전공 학위 취득</span></li>
+        <li><b>2026</b><span>찾아가는 디지털 AI교실 — 안계초등학교 6학년 피지컬컴퓨팅(엔트리·햄스터봇)</span></li>
+        <li><b>2026.01</b><span>생성형AI활용지도사 · SW코딩자격 3급 취득</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="expertise" data-title="핵심 전문 분야" data-ic="🧭">
+  <div class="sec-h"><h2>핵심 전문 분야</h2><span>Expertise</span></div>
+  <div class="cards5">
+    <div class="ex" style="background:#EEF0FC"><div class="e">💻</div><b>SW·코딩</b><span>블록코딩부터 프로젝트 실습까지</span><ul><li>엔트리·스크래치</li><li>자유학기제 코딩</li><li>게임 만들기</li></ul></div>
+    <div class="ex" style="background:#F2EEFC"><div class="e">🤖</div><b>로봇·아두이노</b><span>AI 로봇, 센서, 자율주행 체험</span><ul><li>핑퐁로봇·햄스터봇</li><li>올로 AI로봇</li><li>아두이노 센서</li></ul></div>
+    <div class="ex" style="background:#FDF0E6"><div class="e">✨</div><b>생성형 AI</b><span>AI 도구 실습과 바른 AI 사용</span><ul><li>ChatGPT·Gemini</li><li>감마·HeyGen·뤼튼</li><li>캔바·패들렛</li></ul></div>
+    <div class="ex" style="background:#E6F6F8"><div class="e">🧑‍🏫</div><b>디지털튜터</b><span>에듀테크 활용 수업 지원</span><ul><li>담임교사 협력 수업</li><li>학급 공유 보드</li><li>에듀테크 활동</li></ul></div>
+    <div class="ex" style="background:#EAF6EC"><div class="e">🌱</div><b>진로·융합</b><span>AISW 진로체험, 에너지 융합</span><ul><li>AISW 진로체험</li><li>4차산업 진로교육</li><li>에너지 융합교육</li></ul></div>
+  </div>
+</section>
+
+<section id="career" data-title="경력 타임라인" data-ic="📅">
+  <div class="sec-h"><h2>경력 타임라인</h2><span>2020.07 → 2026.12 · 막대에 마우스를 올리면 내용이 보여요</span></div>
+  <div class="filters" role="group" aria-label="학교급 필터"></div>
+  <div class="card">
+    <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>초등학교</span><span><i class="sw" style="background:var(--s2)"></i>중학교</span><span><i class="sw" style="background:var(--s3)"></i>고등학교</span><span><i class="sw" style="background:var(--s4)"></i>교육기관</span></div>
+    <div class="scroll"><svg id="gantt" role="img" aria-label="학교·기관별 강의 기간 타임라인"></svg></div>
+  </div>
+</section>
+
+<section id="programs" data-title="대표 프로그램" data-ic="📚">
+  <div class="sec-h"><h2>대표 교육 프로그램</h2><span id="progCount"></span></div>
+  <div class="filters" role="group" aria-label="학교급 필터"></div>
+  <div class="prog" id="progGrid"></div>
+</section>
+
+<section id="orgs" data-title="교육·협업 기관" data-ic="🏛️">
+  <div class="sec-h"><h2>교육·협업 기관</h2><span id="orgCount"></span></div>
+  <div class="filters" role="group" aria-label="학교급 필터"></div>
+  <div class="card scroll"><table><thead><tr><th>학교·기관</th><th>구분</th><th>교육 내용</th></tr></thead><tbody id="orgBody"></tbody></table></div>
+</section>
+
+<section id="certs" data-title="자격·학력" data-ic="🏅">
+  <div class="sec-h"><h2>자격·학력</h2><span>최신순</span></div>
+  <div class="card scroll"><table><thead><tr><th>명칭</th><th>분야</th><th>발급·운영</th><th>취득</th></tr></thead><tbody id="certBody"></tbody></table></div>
+  <div class="card" style="margin-top:16px"><h3>학력</h3><table><tbody>
+    <tr><td>청소년학 학사 (학위수여)</td><td class="date">2026</td></tr>
+    <tr><td>심리학 학사 (학점은행제)</td><td class="date">2026.02</td></tr>
+    <tr><td>경영학 전문학사 (영산대학교)</td><td class="date">2002.02</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="philosophy" data-title="교육 철학" data-ic="🧩">
+  <div class="sec-h"><h2>교육 철학</h2><span>수업을 만드는 6가지 원칙</span></div>
+  <div class="phil">
+    <div><i>1</i><b>체험이 먼저</b><span>직접 만들고 움직여 보는 경험으로 시작합니다.</span></div>
+    <div><i>2</i><b>작은 단계, 큰 성취</b><span>단계마다 성공 경험을 주는 수업을 설계합니다.</span></div>
+    <div><i>3</i><b>스스로 문제 해결</b><span>문제를 찾고 고쳐 가며 해결력을 키웁니다.</span></div>
+    <div><i>4</i><b>학습자 이해</b><span>심리학·청소년학 기반으로 흥미와 수준에 맞춰 지도합니다.</span></div>
+    <div><i>5</i><b>진로와 연결</b><span>배운 기술을 직업과 미래로 연결합니다.</span></div>
+    <div><i>6</i><b>바른 AI 사용</b><span>책임 있게 AI를 쓰는 태도까지 함께 가르칩니다.</span></div>
+  </div>
+</section>
+
+<section id="portfolio" data-title="포트폴리오" data-ic="🗂️">
+  <div class="sec-h"><h2>포트폴리오</h2><span>수업을 위해 직접 만든 교육 콘텐츠</span></div>
+  <div class="prog">
+    <div class="p"><div class="org">웹게임 · 초등 1~2학년</div><h4>수학 퀴즈 슈팅 게임</h4><p>비행기 슈팅과 문제 풀이를 결합한 게임 (10 만들기, 구구단 2~6단)</p></div>
+    <div class="p"><div class="org">웹게임 · 초등 5학년</div><h4>개인정보·저작권 퀴즈 게임</h4><p>실과 수업 마무리용 퀴즈 슈팅 게임</p></div>
+    <div class="p"><div class="org">엔트리 · 초등 4~6학년</div><h4>방울방울 대모험</h4><p>보글보글 형태의 10단계 레벨업 게임, 학생용 버전 별도 제작</p></div>
+    <div class="p"><div class="org">엔트리 · 초등</div><h4>칠교놀이 게임</h4><p>강아지부터 토끼까지 7단계, 조각을 맞춰야 넘어가는 퍼즐</p></div>
+    <div class="p"><div class="org">엔트리 · 초등 4학년</div><h4>쉬운 테트리스 (5단계)</h4><p>단계별로 따라 만드는 블록코딩 테트리스 수업</p></div>
+    <div class="p"><div class="org">엔트리 AI · 초등</div><h4>AI 가위바위보 게임</h4><p>기계학습 복습 → 손 모양 학습 → 게임 완성</p></div>
+    <div class="p"><div class="org">수업자료 · 6학년</div><h4>햄스터봇 센서 수업 슬라이드</h4><p>빛·바닥·근접 센서 원리와 단계별 프로그램 안내</p></div>
+    <div class="p"><div class="org">웹앱 · 초등</div><h4>멍냥 다이어리</h4><p>강아지·고양이 캐릭터의 다이어리 겸 용돈기입장 휴대폰 앱</p></div>
+    <div class="p"><div class="org">웹앱 · 학급 수업용</div><h4>학급 공유 보드</h4><p>패들렛형 학급 보드, 반별 보드를 한곳에서 관리</p></div>
+  </div>
+</section>
+
+<section id="together" data-title="함께할 수 있는 일" data-ic="🤝">
+  <div class="sec-h"><h2>함께할 수 있는 일</h2><span>학교·기관 맞춤으로 수업을 설계합니다</span></div>
+  <div class="svc">
+    <div><b>🏫 학교 정규 수업</b><span>실과 디지털 단원, 디지털튜터 협력 수업, 자유학기제 코딩</span></div>
+    <div><b>🤖 동아리 운영</b><span>AI 핑퐁로봇·코딩·아두이노 동아리, 팀 프로젝트</span></div>
+    <div><b>🚗 AISW 진로체험</b><span>자율주행·로봇 체험으로 AI·SW 직업 탐색</span></div>
+    <div><b>✨ 생성형 AI 특강</b><span>공부·발표에 AI 쓰기, AI 게임·동화책 만들기</span></div>
+    <div><b>🏛️ 기관 연계 교육</b><span>청소년센터·진로교육센터·산학협력 프로그램</span></div>
+    <div><b>⚡ 융합 교육</b><span>에너지·과학과 SW를 엮은 체험 수업</span></div>
+  </div>
+  <div class="cta"><div><b>강의 문의</b><div style="font-size:14px;margin-top:2px">📞 010-5641-1000 · 경남·울산권 출강</div></div><a href="mailto:kmj4you@naver.com">✉ kmj4you@naver.com</a></div>
+</section>
+
+<div class="pager" id="pager"></div>
+</main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+
+/* ===== 데이터 (여기만 고치면 대시보드 전체가 바뀝니다) ===== */
+const NOW = {y:2026, m:12};          // 기준 시점
+const TYPE_COLOR = {"초":"var(--s1)","중":"var(--s2)","고":"var(--s3)","기관":"var(--s4)"};
+
+// 경력: [시작, 끝] 'YYYY.MM', 끝이 null이면 현재 진행 중
+const CAREER = [
+  {org:"새미래교육", type:"기관", desc:"AISW 교육 (인공지능·코딩·로봇·아두이노·자율주행 프로젝트)", periods:[["2020.07","2024.05"],["2026.03",null]]},
+  {org:"창원시진로교육센터", type:"기관", desc:"4차산업 진로교육", periods:[["2022.03","2022.12"]]},
+  {org:"고성소가야중학교", type:"중", desc:"AI동아리 코딩·로봇·아두이노 (재능기부)", periods:[["2022.04","2023.09"]]},
+  {org:"고성청소년아카데미", type:"기관", desc:"AI·코딩 동아리", periods:[["2024.07",null]]},
+  {org:"경남대학교 산학협력단", type:"기관", desc:"초·중·고 AI·SW 교육", periods:[["2024.10",null]]},
+  {org:"거류초 (디지털튜터)", type:"초", desc:"디지털튜터 주강사 — 엔트리 블록코딩·에듀테크·로봇", periods:[["2025.03",null]]},
+  {org:"반송중학교", type:"중", desc:"자유학기제 블록코딩 강사", periods:[["2025.03","2025.08"],["2026.03","2026.07"]]},
+  {org:"에너지공단·와이즈", type:"기관", desc:"미래세대 에너지 융합교육", periods:[["2025.06","2025.12"]]},
+  {org:"마산고운초등학교", type:"초", desc:"AI 에듀테크 활용 교육 (캔바 생성형 AI)", periods:[["2025.09","2025.12"]]},
+  {org:"고성청소년센터ON", type:"기관", desc:"로봇과학(로봇스톤) · 생성형 AI 특강(2026.01.22)", periods:[["2025.09","2025.12"],["2026.01","2026.01"]]},
+  {org:"거류초 (AI 핑퐁로봇 동아리)", type:"초", desc:"AI 핑퐁로봇 동아리", periods:[["2026.03",null]]},
+  {org:"진해중학교", type:"중", desc:"자유학기제 블록코딩 강사", periods:[["2026.03","2026.07"]]},
+  {org:"울산명산초등학교", type:"초", desc:"AISW 진로체험 · 패들렛 아케이드 AI 게임", periods:[["2026.06","2026.07"]]},
+  {org:"김해여자고등학교", type:"고", desc:"AISW 진로체험 (자율주행) · 2026.07.23", periods:[["2026.07","2026.07"]]},
+];
+
+const CERTS = [
+  {name:"AI 시대 문제해결능력 키우는 대표 교수법 (SW·AI 교육강사)", field:"AI·SW", by:"(주)안랩", date:"2026.11", isNew:true},
+  {name:"2026 디지털튜터 양성과정 (현직 경상권 II)", field:"교육·진로", by:"한국과학창의재단", date:"2026.11", isNew:true},
+  {name:"생성형AI활용지도사", field:"AI·SW", by:"모두사회적협동조합", date:"2026.01"},
+  {name:"SW코딩자격 3급", field:"AI·SW", by:"한국생산성본부", date:"2026.01"},
+  {name:"디지털튜터 기본(50h)·심화(10h) 과정 이수", field:"교육·진로", by:"한국과학창의재단", date:"2025.01"},
+  {name:"수리과학창의교육지도사 3급", field:"교육·진로", by:"한국직업능력개발", date:"2024.04"},
+  {name:"진로지도사 2급", field:"교육·진로", by:"경남청소년교육문화", date:"2024.03"},
+  {name:"AICE FUTURE 3급", field:"AI·SW", by:"KT·한국경제신문", date:"2023.06"},
+  {name:"올로 AI로봇 전문 강사", field:"로봇", by:"STEAM교육협회", date:"2022.10"},
+  {name:"소프트웨어교육지도사 2급", field:"AI·SW", by:"한국사이버진흥원", date:"2022.08"},
+  {name:"로봇교육/로봇코딩지도사", field:"로봇", by:"라이프엔사이언스(주)", date:"2021.02"},
+];
+
+const PROGRAMS = [
+  {org:"거류초 · 4~6학년", type:"초", title:"AI 핑퐁로봇 동아리", desc:"놀이동산 구동 → 센서·자율주행 자동차 → 스마트홈 자동 제어 3단계 프로젝트", tools:["핑퐁로봇","스크래치","센서"]},
+  {org:"고성청소년센터ON · 중·고", type:"기관", title:"생성형 AI 특강: 공부·발표에 AI 쓰기", desc:"관심 분야 주제 정리 → AI로 PPT 제작 → 내 사진으로 1~2분 발표 영상", tools:["Gemini","ChatGPT","감마","HeyGen"]},
+  {org:"울산명산초", type:"초", title:"패들렛 아케이드 AI 게임 만들기", desc:"프롬프트로 게임 제작 → AI 채팅으로 수정·단계 업그레이드 → 영상 퀴즈 게임 변형", tools:["패들렛","생성형 AI"]},
+  {org:"마산고운초 · 에듀테크", type:"초", title:"캔바 생성형 AI 동화책", desc:"프롬프트로 이름 스티커·캐릭터 → 캔바·뤼튼으로 AI 동화책 만들기", tools:["캔바","뤼튼"]},
+  {org:"진해중 · 반송중", type:"중", title:"자유학기제 블록코딩 교실", desc:"학기 단위 블록코딩 수업과 프로젝트 결과물 완성", tools:["엔트리","블록코딩"]},
+  {org:"김해여고 · 울산명산초", type:"고", title:"AISW 진로체험 · 자율주행", desc:"자율주행 원리 체험으로 AI·SW 관련 직업과 미래 연결", tools:["자율주행","진로"]},
+  {org:"소가야중 · 고성청소년아카데미", type:"중", title:"AI 동아리 코딩·로봇·아두이노", desc:"동아리 단위 코딩·로봇·아두이노 프로젝트 운영", tools:["아두이노","로봇"]},
+  {org:"경남대학교 산학협력단", type:"기관", title:"초·중·고 AI·SW 교육", desc:"2024년부터 초·중·고 학교 대상 AI·SW 수업", tools:["AI","SW"]},
+  {org:"에너지공단·와이즈", type:"기관", title:"미래세대 에너지 융합교육", desc:"에너지와 SW·과학을 엮은 융합 체험 수업", tools:["융합","에너지"]},
+];
+
+
+/* ===== 유틸 ===== */
+const m = s => { const [y,mo]=s.split(".").map(Number); return (y-2020)*12+(mo-1); };
+const NOWM = (NOW.y-2020)*12+(NOW.m-1);
+const tip = document.getElementById("tip");
+function showTip(e, html){ tip.innerHTML=html; tip.style.opacity=1; moveTip(e); }
+function moveTip(e){ const x=Math.min(e.clientX+14, innerWidth-290); tip.style.left=x+"px"; tip.style.top=(e.clientY+14)+"px"; }
+function hideTip(){ tip.style.opacity=0; }
+const NS="http://www.w3.org/2000/svg";
+const el=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;};
+let FILTER="all";
+/* ===== 간트 ===== */
+function drawGantt(){
+  const svg=document.getElementById("gantt");
+  if(!svg.parentElement.clientWidth) return;
+  svg.innerHTML="";
+  const rows=CAREER.filter(r=>FILTER==="all"||r.type===FILTER);
+  const W=Math.max(svg.parentElement.clientWidth,760), L=200, R=62, T=26, RH=30, O=6;
+  const H=T+rows.length*RH+8;
+  svg.setAttribute("width",W); svg.setAttribute("height",H); svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const span=NOWM+1-O, x=v=>L+(W-L-R)*(v-O)/span;
+  for(let y=2020;y<=2026;y++){
+    const xx = y===2020 ? x(O) : x(m(y+".01"));
+    svg.append(el("line",{x1:xx,x2:xx,y1:T-6,y2:H-4,stroke:"#eceef5"}));
+    svg.append(el("text",{x:xx+4,y:14,"font-size":12,fill:"#6b7090","font-weight":600},y===2020?"20.07":y));
+  }
+  rows.forEach((r,i)=>{
+    const cy=T+i*RH;
+    svg.append(el("text",{x:0,y:cy+RH/2+4,"font-size":12.5,fill:"#1b1f3b"},r.org));
+    r.periods.forEach(([a,b])=>{
+      const s=m(a), e=(b?m(b):NOWM)+1;
+      const rect=el("rect",{x:x(s),y:cy+7,width:Math.max(x(e)-x(s)-2,6),height:RH-14,rx:4,fill:TYPE_COLOR[r.type],tabindex:0});
+      const label=`<b>${r.org}</b><br>${a} ~ ${b||"현재"}<br>${r.desc}`;
+      rect.addEventListener("mouseenter",ev=>showTip(ev,label));
+      rect.addEventListener("mousemove",moveTip);
+      rect.addEventListener("mouseleave",hideTip);
+      rect.addEventListener("focus",()=>{const bb=rect.getBoundingClientRect();showTip({clientX:bb.left,clientY:bb.bottom},label);});
+      rect.addEventListener("blur",hideTip);
+      rect.style.cursor="pointer";
+      svg.append(rect);
+    });
+    if(r.periods.some(p=>p[1]===null)){
+      svg.append(el("text",{x:W-R+6,y:cy+RH/2+4,"font-size":11.5,"text-anchor":"start",fill:"#1b1f3b","font-weight":700},"진행 중"));
+    }
+  });
+  // 오늘 선
+  svg.append(el("line",{x1:x(NOWM+1)-1,x2:x(NOWM+1)-1,y1:T-6,y2:H-4,stroke:"#1b1f3b","stroke-dasharray":"3 3"}));
+}
+
+/* ===== 연도별 막대 ===== */
+function drawYear(){
+  const svg=document.getElementById("yearBar");
+  if(!svg.parentElement.clientWidth) return;
+  svg.innerHTML="";
+  const years=[2021,2022,2023,2024,2025,2026];
+  const cnt=years.map(y=>CERTS.filter(c=>c.date.startsWith(y)).length);
+  const W=svg.parentElement.clientWidth-44, H=220, L=28, B=28, T=16, max=Math.max(...cnt,1);
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("height",H);
+  for(let v=0;v<=max;v++){
+    const yy=T+(H-T-B)*(1-v/max);
+    svg.append(el("line",{x1:L,x2:W,y1:yy,y2:yy,stroke:v===0?"#c9ccdb":"#eceef5"}));
+    svg.append(el("text",{x:L-8,y:yy+4,"font-size":11,"text-anchor":"end",fill:"#6b7090"},v));
+  }
+  const bw=(W-L)/years.length, barW=Math.min(42,bw*0.5);
+  years.forEach((y,i)=>{
+    const h=(H-T-B)*cnt[i]/max, bx=L+bw*i+(bw-barW)/2, by=H-B-h;
+    if(cnt[i]>0){
+      const p=el("path",{d:`M${bx},${H-B} V${by+4} q0,-4 4,-4 h${barW-8} q4,0 4,4 V${H-B} Z`,fill:"var(--brand)"});
+      const names=CERTS.filter(c=>c.date.startsWith(y)).map(c=>"· "+c.name).join("<br>");
+      p.addEventListener("mouseenter",ev=>showTip(ev,`<b>${y}년 ${cnt[i]}건</b><br>${names}`));
+      p.addEventListener("mousemove",moveTip); p.addEventListener("mouseleave",hideTip);
+      svg.append(p);
+      svg.append(el("text",{x:bx+barW/2,y:by-6,"font-size":12.5,"text-anchor":"middle","font-weight":800,fill:"#1b1f3b"},cnt[i]));
+    }
+    svg.append(el("text",{x:bx+barW/2,y:H-8,"font-size":12,"text-anchor":"middle",fill:"#4b5072"},y));
+  });
+}
+
+/* ===== 분야 막대 ===== */
+function drawFields(){
+  const f={}; CERTS.forEach(c=>f[c.field]=(f[c.field]||0)+1);
+  const arr=Object.entries(f).sort((a,b)=>b[1]-a[1]), max=arr[0][1];
+  document.getElementById("fieldBars").innerHTML=arr.map(([k,v])=>
+    `<div class="hbar"><span>${k}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><b>${v}건</b></div>`).join("");
+}
+
+/* ===== 표 ===== */
+function drawCerts(){
+  document.getElementById("certBody").innerHTML=CERTS.map(c=>
+    `<tr><td>${c.isNew?'<span class="tag new">NEW</span>':''}${c.name}</td><td><span class="tag">${c.field}</span></td><td>${c.by}</td><td class="date">${c.date}</td></tr>`).join("");
+}
+function drawOrgs(){
+  const seen=new Map();
+  CAREER.forEach(r=>{const k=r.org.replace(/ \(.+\)/,"");if(!seen.has(k))seen.set(k,{...r,org:k,descs:[r.desc]});else seen.get(k).descs.push(r.desc);});
+  const list=[...seen.values()].filter(r=>FILTER==="all"||r.type===FILTER);
+  document.getElementById("orgCount").textContent=list.length+"곳";
+  document.getElementById("orgBody").innerHTML=list.map(r=>
+    `<tr><td><i class="sw" style="background:${TYPE_COLOR[r.type]};margin-right:6px"></i>${r.org}</td><td>${r.type==="기관"?"기관":r.type+"등"}</td><td style="color:var(--ink2)">${r.descs.map(d=>d.split(" (")[0]).join(" / ")}</td></tr>`).join("");
+}
+function drawProgs(){
+  const list=PROGRAMS.filter(p=>FILTER==="all"||p.type===FILTER);
+  document.getElementById("progCount").textContent=list.length+"개";
+  document.getElementById("progGrid").innerHTML=list.map(p=>
+    `<div class="p"><div class="org"><i class="sw" style="background:${TYPE_COLOR[p.type]};margin-right:6px"></i>${p.org}</div><h3>${p.title}</h3><p>${p.desc}</p><div class="tools">${p.tools.map(t=>`<span>${t}</span>`).join("")}</div></div>`).join("")
+    || '<p style="color:var(--muted);font-size:13.5px">이 학교급의 대표 프로그램은 위 경력 타임라인에서 볼 수 있어요.</p>';
+}
+
+
+/* ===== 메뉴·화면 전환 ===== */
+const SECS=[...document.querySelectorAll("main section")];
+const menu=document.getElementById("menu");
+menu.innerHTML=SECS.map(s=>`<li><a href="#${s.id}" data-id="${s.id}"><span class="ic" aria-hidden="true">${s.dataset.ic}</span>${s.dataset.title}</a></li>`).join("");
+const FILTER_HTML=`<span class="ttl">학교급</span>`+[["all","전체",""],["초","초등","--s1"],["중","중등","--s2"],["고","고등","--s3"],["기관","기관","--s4"]].map(([f,t,c])=>`<button class="fbtn" data-f="${f}" aria-pressed="${f==='all'}">${c?`<i class="sw" style="background:var(${c})"></i>`:""}${t}</button>`).join("");
+document.querySelectorAll(".filters").forEach(f=>f.innerHTML=FILTER_HTML);
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".fbtn"); if(b){FILTER=b.dataset.f;document.querySelectorAll(".fbtn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===FILTER));drawGantt();drawOrgs();drawProgs();}
+  const k=e.target.closest("[data-go]"); if(k){location.hash=k.dataset.go;}
+});
+function show(id){
+  if(!document.getElementById(id)) id="dashboard";
+  SECS.forEach(s=>s.classList.toggle("on",s.id===id));
+  menu.querySelectorAll("a").forEach(a=>a.dataset.id===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  const i=SECS.findIndex(s=>s.id===id), p=SECS[i-1], n=SECS[i+1];
+  document.getElementById("pager").innerHTML=(p?`<a href="#${p.id}"><small>← 이전</small>${p.dataset.title}</a>`:"")+(n?`<a class="next" href="#${n.id}"><small>다음 →</small>${n.dataset.title}</a>`:"");
+  hideTip(); scrollTo({top:0});
+  if(id==="career") drawGantt();
+  if(id==="dashboard") drawYear();
+}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* 진행 중 목록 */
+document.getElementById("nowList").innerHTML=CAREER.filter(r=>r.periods.some(p=>p[1]===null)).map(r=>`<div><i class="sw" style="background:${TYPE_COLOR[r.type]};margin-right:6px"></i><b>${r.org}</b> <span style="color:var(--ink2)">· ${r.desc.split(" (")[0].split(" — ")[0]}</span></div>`).join("");
+
+drawFields(); drawCerts(); drawOrgs(); drawProgs();
+show(location.hash.slice(1)||"dashboard");
+let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{drawGantt();drawYear();},120);});
+</script>
+</body>
+</html>
